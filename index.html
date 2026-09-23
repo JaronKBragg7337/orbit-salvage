@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07131b" />
+  <title>Orbit Salvage — Deep space, short haul</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <a class="brand" href="#" aria-label="Orbit Salvage home">
+        <span class="brand-mark" aria-hidden="true"><i></i><b></b></span>
+        <span>ORBIT<span class="brand-light"> / </span>SALVAGE</span>
+      </a>
+      <div class="top-note"><span class="live-dot"></span> RECOVERY FLIGHT <span class="note-divider">/</span> SECTOR 07</div>
+      <button class="icon-button" id="sound-toggle" type="button" aria-label="Toggle sound effects" title="Toggle sound effects">♫<span class="sound-state">ON</span></button>
+    </header>
+
+    <section class="game-layout" aria-label="Salvage mission">
+      <aside class="briefing">
+        <div class="eyebrow">MISSION 01 <span>•</span> SOLO FLIGHT</div>
+        <h1>Bring them<br /><em>home.</em></h1>
+        <p class="intro">Three cargo pods are drifting off-station. Hook them, mind your momentum, and bring each one back to the beacon.</p>
+        <div class="objective-card">
+          <div class="objective-head"><span>RECOVERY MANIFEST</span><span id="manifest-count">00 / 03</span></div>
+          <div class="manifest-list" id="manifest-list"></div>
+        </div>
+        <div class="flight-log" id="flight-log" aria-live="polite"><span class="log-pip"></span><span id="log-text">Flight computer ready. Select LAUNCH when you're set.</span></div>
+        <div class="brief-footer"><span>FLIGHT RECORDER</span><span>OS-07.24</span></div>
+      </aside>
+
+      <section class="flight-panel" aria-label="Flight controls">
+        <div class="panel-bar">
+          <div class="flight-title"><span class="radar-icon">⌖</span><div><strong>FLIGHT DECK</strong><small>OUTER SALVAGE ZONE</small></div></div>
+          <div class="run-clock"><span>MISSION TIME</span><strong id="clock">04:00</strong></div>
+          <button class="restart-button" id="restart" type="button" aria-label="Restart mission" title="Restart mission">↻</button>
+        </div>
+        <div class="arena-wrap">
+          <canvas id="game" width="390" height="610" aria-label="Top-down orbital salvage playfield"></canvas>
+          <div class="launch-overlay" id="launch-overlay">
+            <div class="orbit-badge"><span>RECOVERY ORDER</span><strong>OS—07</strong></div>
+            <div class="launch-copy"><span class="eyebrow">DOCKING BAY 04 <b>•</b> ORBITAL DAY 182</span><h2>Signal is<br />fading.</h2><p>Three pods. One tether.<br />Make every burn count.</p></div>
+            <div class="launch-bottom"><span>EST. FLIGHT TIME <b>03:00</b></span><button class="launch-button" id="launch" type="button">LAUNCH <span>↗</span></button></div>
+          </div>
+          <div class="result-overlay hidden" id="result-overlay" role="status">
+            <div class="result-card"><span class="eyebrow" id="result-kicker">MISSION COMPLETE</span><h2 id="result-title">All accounted for.</h2><p id="result-copy">Every pod made it home.</p><div class="result-stats" id="result-stats"></div><button class="launch-button" id="play-again" type="button">FLY AGAIN <span>↻</span></button></div>
+          </div>
+          <div class="toast" id="toast" aria-live="polite"></div>
+        </div>
+        <div class="readout-bar">
+          <div class="readout"><span class="readout-icon fuel-icon">▰</span><div class="readout-copy"><span>FUEL</span><strong id="fuel-label">100%</strong></div><div class="meter fuel-meter"><i id="fuel-meter"></i></div></div>
+          <div class="readout"><span class="readout-icon tether-icon">⌁</span><div class="readout-copy"><span>TETHER</span><strong id="tether-label">STOWED</strong></div><div class="tether-meter" id="tether-meter"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="readout hull-readout"><span class="readout-icon hull-icon">◇</span><div class="readout-copy"><span>HULL</span><strong id="hull-label">100%</strong></div><div class="meter hull-meter"><i id="hull-meter"></i></div></div>
+        </div>
+        <div class="controls" id="controls" aria-label="Touch controls">
+          <div class="steer-pad" aria-label="Steering controls">
+            <button class="control-button turn-button" data-control="left" type="button" aria-label="Rotate left">↶</button>
+            <button class="control-button burn-button" data-control="thrust" type="button" aria-label="Thrust forward"><span class="burn-glyph">▲</span><small>BURN</small></button>
+            <button class="control-button turn-button" data-control="right" type="button" aria-label="Rotate right">↷</button>
+          </div>
+          <button class="control-button brake-button" data-control="brake" type="button" aria-label="Brake">BRAKE<small>HOLD</small></button>
+          <button class="control-button tether-button" id="tether-control" type="button" aria-label="Attach or release tether"><span>⌁</span><small id="tether-control-label">HOOK</small></button>
+        </div>
+        <footer class="panel-footer"><span><kbd>W</kbd> THRUST <kbd>A</kbd><kbd>D</kbd> STEER <kbd>SHIFT</kbd> BRAKE <kbd>E</kbd> TETHER</span><span>HOLD TO BURN <b>·</b> RELEASE TO DRIFT</span></footer>
+      </section>
+    </section>
+    <div class="page-footer"><span>ORBITAL RECOVERY SERVICE <b>©</b> 2189</span><span>SPACE IS BIG. TAKE YOUR TIME.</span></div>
+  </main>
+  <script src="./game.js"></script>
+</body>
+</html>
